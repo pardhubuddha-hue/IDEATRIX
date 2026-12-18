@@ -5,68 +5,239 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d20">
-<meta name="description" content="IDEATRIX - Think, Create, Innovate.">
+<meta name="description" content="IDEATRIX - Ideas Into Impact.">
 <link rel="manifest" href="/IDEATRIX/manifest.json">
 <title>IDEATRIX – Ideas Into Impact</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#101a35;border-bottom:1px solid #263b68;position:sticky;top:0;z-index:5}
+body{
+ margin:0;background:#080d20;color:white;
+ font-family:Arial,sans-serif;overflow-x:hidden
+}
+header{
+ padding:18px 6%;display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px;
+ background:#101a35;border-bottom:1px solid #263b68;
+ position:sticky;top:0;z-index:5
+}
 .logo{font-size:27px;font-weight:bold;color:#54c9ff}
 .logo span{color:#a78bfa}
 nav{display:flex;gap:12px;flex-wrap:wrap}
-nav button{background:transparent;border:0;color:#cbd8f5;cursor:pointer;padding:8px}
+nav button{
+ background:transparent;border:0;color:#cbd8f5;
+ cursor:pointer;padding:8px;font-size:14px
+}
 nav button:hover{color:#55caff}
-.hero{padding:55px 6% 35px;background:radial-gradient(ellipse at top right,#263d83,#101a39 48%,#080d20)}
-.hero h1{font-size:36px;margin:0 0 10px}
+
+/* HERO */
+.hero{
+ padding:55px 6%;min-height:420px;
+ background:radial-gradient(ellipse at 80% 20%,#263d83,#101a39 48%,#080d20);
+ display:flex;align-items:center;justify-content:space-between;
+ gap:30px;flex-wrap:wrap
+}
+.hero-content{flex:1;min-width:260px}
+.hero h1{font-size:39px;margin:0 0 12px}
 .hero h1 span{color:#55caff}
-.hero p{color:#b8c8e8}
-.search{width:100%;max-width:550px;padding:15px;border-radius:12px;border:1px solid #4264a0;background:#101d39;color:white;margin-top:15px;outline:none}
+.hero p{color:#b8c8e8;line-height:1.6}
+.search{
+ width:100%;max-width:550px;padding:15px;border-radius:12px;
+ border:1px solid #4264a0;background:#101d39;
+ color:white;margin-top:15px;outline:none
+}
+
+/* INFINITY ROBOT */
+.robot-stage{
+ flex:1;min-width:260px;display:flex;
+ justify-content:center;align-items:center;
+ min-height:290px;position:relative
+}
+.robot{
+ width:190px;height:225px;position:relative;
+ animation:robotFloat 3.5s ease-in-out infinite;
+ filter:drop-shadow(0 0 25px #35bfff66)
+}
+.robot-aura{
+ position:absolute;width:245px;height:245px;
+ border-radius:50%;border:1px solid #48c9ff44;
+ box-shadow:0 0 35px #3aaaff33,inset 0 0 35px #3aaaff22;
+ animation:auraPulse 3s ease-in-out infinite
+}
+.robot-head{
+ position:absolute;top:12px;left:24px;width:142px;height:112px;
+ border-radius:48px 48px 38px 38px;
+ background:linear-gradient(145deg,#ffffff,#a9dfff 55%,#5b8fc9);
+ border:3px solid #bdeaff;
+ box-shadow:inset -8px -8px 18px #35649b55,0 0 25px #45c9ff77
+}
+.robot-ear{
+ position:absolute;top:48px;width:18px;height:38px;
+ border-radius:10px;background:linear-gradient(#7edcff,#4167b2);
+ border:2px solid #a6eaff
+}
+.robot-ear.left{left:9px}
+.robot-ear.right{right:9px}
+.robot-face{
+ position:absolute;inset:17px 12px 15px;
+ background:linear-gradient(135deg,#07172e,#102b55);
+ border-radius:32px;border:2px solid #6edcff;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:inset 0 0 20px #168bff66
+}
+.infinity-eye{
+ font-size:61px;font-weight:bold;line-height:1;
+ color:#66eaff;text-shadow:0 0 8px #39dfff,0 0 22px #168cff;
+ animation:eyeGlow 2s ease-in-out infinite
+}
+.robot-neck{
+ position:absolute;top:119px;left:82px;width:26px;height:17px;
+ background:#72bfe9;border-radius:5px
+}
+.robot-body{
+ position:absolute;top:132px;left:34px;width:122px;height:86px;
+ border-radius:28px 28px 35px 35px;
+ background:linear-gradient(145deg,#f5fcff,#9cccf0 65%,#547ebc);
+ border:3px solid #bceaff;
+ box-shadow:inset -7px -7px 16px #315b9955,0 0 20px #43baff66
+}
+.robot-chest{
+ position:absolute;top:17px;left:0;right:0;
+ text-align:center;font-size:38px;font-weight:bold;
+ color:#087fff;text-shadow:0 0 8px #52eaff,0 0 17px #248cff
+}
+.robot-label{
+ position:absolute;bottom:8px;width:100%;
+ text-align:center;font-size:8px;font-weight:bold;
+ letter-spacing:2px;color:#173e73
+}
+.robot-arm{
+ position:absolute;top:145px;width:24px;height:66px;
+ border-radius:15px;background:linear-gradient(#dff7ff,#659fd4);
+ border:2px solid #b9eaff
+}
+.robot-arm.left{left:17px;transform:rotate(13deg)}
+.robot-arm.right{right:17px;transform:rotate(-13deg)}
+.robot-foot{
+ position:absolute;top:207px;width:37px;height:17px;
+ border-radius:12px;background:#83bce7;
+ border:2px solid #c5f0ff
+}
+.robot-foot.left{left:47px}
+.robot-foot.right{right:47px}
+.robot-caption{
+ position:absolute;bottom:-27px;text-align:center;
+ color:#71d8ff;font-size:13px;letter-spacing:3px;
+ font-weight:bold;text-shadow:0 0 12px #39aaff
+}
+@keyframes robotFloat{
+ 0%,100%{transform:translateY(0) rotate(-2deg)}
+ 50%{transform:translateY(-13px) rotate(2deg)}
+}
+@keyframes auraPulse{
+ 0%,100%{transform:scale(.94);opacity:.5}
+ 50%{transform:scale(1.08);opacity:1}
+}
+@keyframes eyeGlow{
+ 0%,100%{text-shadow:0 0 8px #39dfff,0 0 18px #168cff}
+ 50%{text-shadow:0 0 15px #fff,0 0 30px #16caff}
+}
+
+/* DASHBOARD */
 main{max-width:1200px;margin:auto;padding:25px 6%}
 .section-title{font-size:23px;margin:25px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.card{background:linear-gradient(145deg,#17294b,#10182e);border:1px solid #2b4776;border-radius:17px;padding:23px;cursor:pointer;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#56caff;box-shadow:0 8px 30px #163b7555}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:17px
+}
+.card{
+ background:linear-gradient(145deg,#17294b,#10182e);
+ border:1px solid #2b4776;border-radius:17px;
+ padding:23px;cursor:pointer;transition:.2s
+}
+.card:hover{
+ transform:translateY(-5px);border-color:#56caff;
+ box-shadow:0 8px 30px #163b7555
+}
 .icon{font-size:32px}
 .card h3{color:#65caff;margin-bottom:9px}
 .card p{color:#b8c7df;line-height:1.5;font-size:14px}
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.quick button{padding:17px 8px;background:#152342;color:white;border:1px solid #314b79;border-radius:12px;cursor:pointer}
+.quick{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:12px
+}
+.quick button{
+ padding:17px 8px;background:#152342;color:white;
+ border:1px solid #314b79;border-radius:12px;cursor:pointer
+}
 .quick button:hover{border-color:#55caff}
-.pro{margin-top:30px;padding:25px;border-radius:17px;background:linear-gradient(110deg,#263d83,#4b287d)}
+.pro{
+ margin-top:30px;padding:25px;border-radius:17px;
+ background:linear-gradient(110deg,#263d83,#4b287d)
+}
 .pro p{color:#e1e5ff}
-.pro button,.action{background:#62caff;color:#071426;border:0;padding:12px 20px;border-radius:9px;font-weight:bold;cursor:pointer}
-.updates{background:#111d37;padding:20px;border-radius:15px;border:1px solid #263c65}
+.pro button,.action{
+ background:#62caff;color:#071426;border:0;
+ padding:12px 20px;border-radius:9px;
+ font-weight:bold;cursor:pointer
+}
+.updates{
+ background:#111d37;padding:20px;border-radius:15px;
+ border:1px solid #263c65
+}
 .updates p{color:#c5d3ed}
-footer{text-align:center;padding:30px;color:#8296b9;border-top:1px solid #253657;margin-top:35px}
+footer{
+ text-align:center;padding:30px;color:#8296b9;
+ border-top:1px solid #253657;margin-top:35px
+}
 .page{display:none}
 .page.active{display:block}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:20px}
-.modal-box{width:100%;max-width:500px;background:#142343;border:1px solid #55caff;border-radius:17px;padding:25px}
+.modal{
+ display:none;position:fixed;inset:0;background:#000b;
+ z-index:10;align-items:center;justify-content:center;padding:20px
+}
+.modal-box{
+ width:100%;max-width:500px;background:#142343;
+ border:1px solid #55caff;border-radius:17px;padding:25px
+}
 .modal-box p{color:#c6d4ec;line-height:1.6}
-.close{float:right;background:transparent;color:white;border:0;font-size:22px;cursor:pointer}
-.item{padding:15px;margin:10px 0;background:#1b2d50;border-radius:10px;color:#dce8ff}
+.close{
+ float:right;background:transparent;color:white;
+ border:0;font-size:22px;cursor:pointer
+}
+.item{
+ padding:15px;margin:10px 0;background:#1b2d50;
+ border-radius:10px;color:#dce8ff
+}
 
-/* Startup advertisement */
-#adOverlay{position:fixed;inset:0;z-index:9999;background:rgba(3,8,25,.97);display:flex;align-items:center;justify-content:center;padding:20px}
-#adBox{background:linear-gradient(135deg,#172c55,#38266b);border:1px solid #55caff;border-radius:20px;padding:35px 25px;text-align:center;max-width:420px;width:100%;color:white}
-#adBox p{color:#e0e8ff}
-#adTimer{color:#55caff;font-weight:bold}
-@media(max-width:600px){header{padding:17px 5%;flex-direction:column;align-items:flex-start}.hero h1{font-size:29px}nav{gap:8px}}
+/* FLOATING ROBOT ASSISTANT */
+.robot-assistant{
+ position:fixed;right:20px;bottom:20px;width:66px;height:66px;
+ border-radius:50%;border:2px solid #70ddff;
+ background:linear-gradient(145deg,#193e78,#10172f);
+ color:#65eaff;font-size:31px;cursor:pointer;
+ box-shadow:0 0 20px #28aaff88;z-index:8;
+ animation:assistantPulse 2s infinite
+}
+@keyframes assistantPulse{
+ 0%,100%{box-shadow:0 0 12px #28aaff66}
+ 50%{box-shadow:0 0 27px #28caff}
+}
+
+@media(max-width:600px){
+ header{padding:17px 5%;flex-direction:column;align-items:flex-start}
+ .hero{padding:40px 6%;text-align:center}
+ .hero h1{font-size:30px}
+ .robot-stage{min-height:280px;width:100%}
+ nav{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 
 <body>
-
-<!-- ONE-TIME STARTUP AD -->
-<div id="adOverlay">
- <div id="adBox">
-  <h2>📢 Advertisement</h2>
-  <p>Your advertisement content goes here.</p>
-  <p id="adTimer">Closing in 5 seconds...</p>
- </div>
-</div>
 
 <header>
  <div class="logo">IDEA<span>TRIX</span></div>
@@ -79,31 +250,68 @@ footer{text-align:center;padding:30px;color:#8296b9;border-top:1px solid #253657
  </nav>
 </header>
 
+<!-- HERO WITH INFINITY ROBOT -->
 <section class="hero">
- <h1>Welcome to <span>IDEATRIX</span></h1>
- <p>Think. Create. Innovate. Turn your ideas into impact.</p>
- <input class="search" id="search" placeholder="Search IDEATRIX features..." oninput="searchCards()">
+ <div class="hero-content">
+  <h1>Welcome to <span>IDEATRIX</span></h1>
+  <p>Think. Create. Innovate. Turn your ideas into impact.</p>
+  <p>Meet your innovation companion — the Infinity Robot!</p>
+  <input class="search" id="search"
+   placeholder="Search IDEATRIX features..."
+   oninput="searchCards()">
+ </div>
+
+ <div class="robot-stage" aria-label="Animated IDEATRIX Infinity Robot">
+  <div class="robot-aura"></div>
+  <div class="robot">
+   <div class="robot-ear left"></div>
+   <div class="robot-ear right"></div>
+   <div class="robot-head">
+    <div class="robot-face">
+     <div class="infinity-eye">∞</div>
+    </div>
+   </div>
+   <div class="robot-neck"></div>
+   <div class="robot-arm left"></div>
+   <div class="robot-arm right"></div>
+   <div class="robot-body">
+    <div class="robot-chest">∞</div>
+    <div class="robot-label">IDEATRIX</div>
+   </div>
+   <div class="robot-foot left"></div>
+   <div class="robot-foot right"></div>
+  </div>
+  <div class="robot-caption">INFINITY AI</div>
+ </div>
 </section>
 
 <main>
+
 <div id="home" class="page active">
  <h2 class="section-title">Your Innovation Dashboard</h2>
 
  <div class="grid" id="hubs">
   <div class="card" onclick="openHub('Chat & Fun')">
-   <div class="icon">💬</div><h3>Chat & Fun</h3>
+   <div class="icon">💬</div>
+   <h3>Chat & Fun</h3>
    <p>AI Chat, stories, jokes, riddles, puzzles, quizzes and language practice.</p>
   </div>
+
   <div class="card" onclick="openHub('Study Hub')">
-   <div class="icon">🎓</div><h3>Study Hub</h3>
+   <div class="icon">🎓</div>
+   <h3>Study Hub</h3>
    <p>AI tutor, homework helper, maths solver, notes, exam preparation, flashcards and coding.</p>
   </div>
+
   <div class="card" onclick="openHub('Office Hub')">
-   <div class="icon">💼</div><h3>Office Hub</h3>
+   <div class="icon">💼</div>
+   <h3>Office Hub</h3>
    <p>Document creator, PDF tools, presentation maker, resume maker, projects and task manager.</p>
   </div>
+
   <div class="card" onclick="openHub('Random AI')">
-   <div class="icon">🚀</div><h3>Random AI</h3>
+   <div class="icon">🚀</div>
+   <h3>Random AI</h3>
    <p>AI image, video and voice generators, logo designer, idea generator and innovation assistant.</p>
   </div>
  </div>
@@ -127,6 +335,7 @@ footer{text-align:center;padding:30px;color:#8296b9;border-top:1px solid #253657
  <h2 class="section-title">🔔 Latest Updates</h2>
  <div class="updates">
   <p>🚀 Welcome to the new IDEATRIX dashboard.</p>
+  <p>🤖 Meet the new Infinity Robot assistant.</p>
   <p>💡 Explore the four innovation hubs.</p>
   <p>🎓 Learn, create and develop new ideas.</p>
  </div>
@@ -160,7 +369,14 @@ footer{text-align:center;padding:30px;color:#8296b9;border-top:1px solid #253657
  <div class="item">🤝 Collaboration and Academy</div>
  <div class="item">📊 Analytics and Marketplace</div>
 </div>
+
 </main>
+
+<!-- ROBOT ASSISTANT BUTTON -->
+<button class="robot-assistant" onclick="openHub('Infinity Robot Assistant')"
+ aria-label="Open Infinity Robot Assistant" title="Talk to Infinity Robot">
+ ∞
+</button>
 
 <div class="modal" id="modal">
  <div class="modal-box">
@@ -174,489 +390,35 @@ footer{text-align:center;padding:30px;color:#8296b9;border-top:1px solid #253657
 <footer>
  IDEATRIX © 2026 | Ideas Into Impact
  <p>Think. Create. Innovate.</p>
+ <p>Powered by Infinity Imagination ♾️</p>
 </footer>
 
 <script>
-// Show the startup ad once per browser visit.
-// It closes automatically after 5 seconds.
-(function(){
- const ad=document.getElementById('adOverlay');
- const timer=document.getElementById('adTimer');
- let seconds=5;
- const countdown=setInterval(function(){
-  seconds--;
-  timer.textContent="Closing in "+seconds+" seconds...";
-  if(seconds<=0){
-   clearInterval(countdown);
-   ad.remove();
-  }
- },1000);
-})();
-
 function showPage(page){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(page).classList.add('active');
+ const selected=document.getElementById(page);
+ if(selected) selected.classList.add('active');
  window.scrollTo(0,0);
 }
+
 function openHub(name){
  document.getElementById('modalTitle').innerText=name;
  document.getElementById('modalText').innerText=
- name+' is part of IDEATRIX. Its actual AI tools and services will be connected in a future development stage.';
+ name+' is part of IDEATRIX. Its actual AI tools and services will be connected through the backend during development.';
  document.getElementById('modal').style.display='flex';
 }
+
 function closeModal(){
  document.getElementById('modal').style.display='none';
 }
+
 function searchCards(){
- let q=document.getElementById('search').value.toLowerCase();
+ const q=document.getElementById('search').value.toLowerCase();
  document.querySelectorAll('#hubs .card').forEach(card=>{
   card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
  });
 }
-if('serviceWorker' in navigator){
- navigator.serviceWorker.register('/IDEATRIX/sw.js').catch(()=>{});
-}
-</script>
 
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d20">
-<meta name="description" content="IDEATRIX - Think, Create, Innovate.">
-<link rel="manifest" href="/IDEATRIX/manifest.json">
-<title>IDEATRIX – Ideas Into Impact</title>
-
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#101a35;border-bottom:1px solid #263b68;position:sticky;top:0;z-index:5}
-.logo{font-size:27px;font-weight:bold;color:#54c9ff}
-.logo span{color:#a78bfa}
-nav{display:flex;gap:12px;flex-wrap:wrap}
-nav button{background:transparent;border:0;color:#cbd8f5;cursor:pointer;padding:8px}
-nav button:hover{color:#55caff}
-.hero{padding:55px 6% 35px;background:radial-gradient(ellipse at top right,#263d83,#101a39 48%,#080d20)}
-.hero h1{font-size:36px;margin:0 0 10px}
-.hero h1 span{color:#55caff}
-.hero p{color:#b8c8e8}
-.search{width:100%;max-width:550px;padding:15px;border-radius:12px;border:1px solid #4264a0;background:#101d39;color:white;margin-top:15px;outline:none}
-main{max-width:1200px;margin:auto;padding:25px 6%}
-.section-title{font-size:23px;margin:25px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.card{background:linear-gradient(145deg,#17294b,#10182e);border:1px solid #2b4776;border-radius:17px;padding:23px;cursor:pointer;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#56caff;box-shadow:0 8px 30px #163b7555}
-.icon{font-size:32px}
-.card h3{color:#65caff;margin-bottom:9px}
-.card p{color:#b8c7df;line-height:1.5;font-size:14px}
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.quick button{padding:17px 8px;background:#152342;color:white;border:1px solid #314b79;border-radius:12px;cursor:pointer}
-.quick button:hover{border-color:#55caff}
-.pro{margin-top:30px;padding:25px;border-radius:17px;background:linear-gradient(110deg,#263d83,#4b287d)}
-.pro p{color:#e1e5ff}
-.pro button,.action{background:#62caff;color:#071426;border:0;padding:12px 20px;border-radius:9px;font-weight:bold;cursor:pointer}
-.updates{background:#111d37;padding:20px;border-radius:15px;border:1px solid #263c65}
-.updates p{color:#c5d3ed}
-footer{text-align:center;padding:30px;color:#8296b9;border-top:1px solid #253657;margin-top:35px}
-.page{display:none}
-.page.active{display:block}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:20px}
-.modal-box{width:100%;max-width:500px;background:#142343;border:1px solid #55caff;border-radius:17px;padding:25px}
-.modal-box p{color:#c6d4ec;line-height:1.6}
-.close{float:right;background:transparent;color:white;border:0;font-size:22px;cursor:pointer}
-.item{padding:15px;margin:10px 0;background:#1b2d50;border-radius:10px;color:#dce8ff}
-
-/* Startup advertisement */
-#adOverlay{position:fixed;inset:0;z-index:9999;background:rgba(3,8,25,.97);display:flex;align-items:center;justify-content:center;padding:20px}
-#adBox{background:linear-gradient(135deg,#172c55,#38266b);border:1px solid #55caff;border-radius:20px;padding:35px 25px;text-align:center;max-width:420px;width:100%;color:white}
-#adBox p{color:#e0e8ff}
-#adTimer{color:#55caff;font-weight:bold}
-@media(max-width:600px){header{padding:17px 5%;flex-direction:column;align-items:flex-start}.hero h1{font-size:29px}nav{gap:8px}}
-</style>
-</head>
-
-<body>
-
-<!-- ONE-TIME STARTUP AD -->
-<div id="adOverlay">
- <div id="adBox">
-  <h2>📢 Advertisement</h2>
-  <p>Your advertisement content goes here.</p>
-  <p id="adTimer">Closing in 5 seconds...</p>
- </div>
-</div>
-
-<header>
- <div class="logo">IDEA<span>TRIX</span></div>
- <nav>
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('history')">History</button>
-  <button onclick="showPage('saved')">Saved</button>
-  <button onclick="showPage('community')">Community</button>
-  <button onclick="showPage('settings')">Settings</button>
- </nav>
-</header>
-
-<section class="hero">
- <h1>Welcome to <span>IDEATRIX</span></h1>
- <p>Think. Create. Innovate. Turn your ideas into impact.</p>
- <input class="search" id="search" placeholder="Search IDEATRIX features..." oninput="searchCards()">
-</section>
-
-<main>
-<div id="home" class="page active">
- <h2 class="section-title">Your Innovation Dashboard</h2>
-
- <div class="grid" id="hubs">
-  <div class="card" onclick="openHub('Chat & Fun')">
-   <div class="icon">💬</div><h3>Chat & Fun</h3>
-   <p>AI Chat, stories, jokes, riddles, puzzles, quizzes and language practice.</p>
-  </div>
-  <div class="card" onclick="openHub('Study Hub')">
-   <div class="icon">🎓</div><h3>Study Hub</h3>
-   <p>AI tutor, homework helper, maths solver, notes, exam preparation, flashcards and coding.</p>
-  </div>
-  <div class="card" onclick="openHub('Office Hub')">
-   <div class="icon">💼</div><h3>Office Hub</h3>
-   <p>Document creator, PDF tools, presentation maker, resume maker, projects and task manager.</p>
-  </div>
-  <div class="card" onclick="openHub('Random AI')">
-   <div class="icon">🚀</div><h3>Random AI</h3>
-   <p>AI image, video and voice generators, logo designer, idea generator and innovation assistant.</p>
-  </div>
- </div>
-
- <h2 class="section-title">⚡ Quick Access</h2>
- <div class="quick">
-  <button onclick="openHub('AI Chat')">💬 AI Chat</button>
-  <button onclick="openHub('AI Images')">🎨 AI Images</button>
-  <button onclick="openHub('My Projects')">📁 My Projects</button>
-  <button onclick="openHub('AI Tutor')">📚 AI Tutor</button>
-  <button onclick="openHub('Voice Assistant')">🎙️ Voice AI</button>
-  <button onclick="openHub('Idea Generator')">💡 Ideas</button>
- </div>
-
- <div class="pro">
-  <h2>✨ IDEATRIX Pro</h2>
-  <p>Discover advanced creative tools and future possibilities.</p>
-  <button onclick="openHub('IDEATRIX Pro')">Explore Pro</button>
- </div>
-
- <h2 class="section-title">🔔 Latest Updates</h2>
- <div class="updates">
-  <p>🚀 Welcome to the new IDEATRIX dashboard.</p>
-  <p>💡 Explore the four innovation hubs.</p>
-  <p>🎓 Learn, create and develop new ideas.</p>
- </div>
-</div>
-
-<div id="history" class="page">
- <h2 class="section-title">🕘 Your History</h2>
- <div class="item">Your recent activity will appear here when activity storage is connected.</div>
-</div>
-
-<div id="saved" class="page">
- <h2 class="section-title">⭐ Saved Items</h2>
- <div class="item">Your saved projects, pictures and documents will appear here.</div>
-</div>
-
-<div id="community" class="page">
- <h2 class="section-title">🌍 IDEATRIX Community</h2>
- <div class="item">Share ideas, discover projects and connect with creators.</div>
- <div class="item">Community features need a connected backend.</div>
-</div>
-
-<div id="settings" class="page">
- <h2 class="section-title">⚙️ Settings</h2>
- <div class="item">👤 Personal Profile</div>
- <div class="item">🌐 English, Telugu, Hindi, Tamil, Kannada, Malayalam and more.</div>
- <div class="item">🎙️ Voice input and spoken AI replies</div>
- <div class="item">🔒 Privacy and Security</div>
- <div class="item">♿ Accessibility</div>
- <div class="item">🔔 Notifications</div>
- <div class="item">🎨 Personalization</div>
- <div class="item">🤝 Collaboration and Academy</div>
- <div class="item">📊 Analytics and Marketplace</div>
-</div>
-</main>
-
-<div class="modal" id="modal">
- <div class="modal-box">
-  <button class="close" onclick="closeModal()">×</button>
-  <h2 id="modalTitle">IDEATRIX</h2>
-  <p id="modalText"></p>
-  <button class="action" onclick="closeModal()">Continue</button>
- </div>
-</div>
-
-<footer>
- IDEATRIX © 2026 | Ideas Into Impact
- <p>Think. Create. Innovate.</p>
-</footer>
-
-<script>
-// Show the startup ad once per browser visit.
-// It closes automatically after 5 seconds.
-(function(){
- const ad=document.getElementById('adOverlay');
- const timer=document.getElementById('adTimer');
- let seconds=5;
- const countdown=setInterval(function(){
-  seconds--;
-  timer.textContent="Closing in "+seconds+" seconds...";
-  if(seconds<=0){
-   clearInterval(countdown);
-   ad.remove();
-  }
- },1000);
-})();
-
-function showPage(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(page).classList.add('active');
- window.scrollTo(0,0);
-}
-function openHub(name){
- document.getElementById('modalTitle').innerText=name;
- document.getElementById('modalText').innerText=
- name+' is part of IDEATRIX. Its actual AI tools and services will be connected in a future development stage.';
- document.getElementById('modal').style.display='flex';
-}
-function closeModal(){
- document.getElementById('modal').style.display='none';
-}
-function searchCards(){
- let q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('#hubs .card').forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
- });
-}
-if('serviceWorker' in navigator){
- navigator.serviceWorker.register('/IDEATRIX/sw.js').catch(()=>{});
-}
-</script>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d20">
-<meta name="description" content="IDEATRIX - Think, Create, Innovate.">
-<link rel="manifest" href="/IDEATRIX/manifest.json">
-<title>IDEATRIX – Ideas Into Impact</title>
-
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#101a35;border-bottom:1px solid #263b68;position:sticky;top:0;z-index:5}
-.logo{font-size:27px;font-weight:bold;color:#54c9ff}
-.logo span{color:#a78bfa}
-nav{display:flex;gap:12px;flex-wrap:wrap}
-nav button{background:transparent;border:0;color:#cbd8f5;cursor:pointer;padding:8px}
-nav button:hover{color:#55caff}
-.hero{padding:55px 6% 35px;background:radial-gradient(ellipse at top right,#263d83,#101a39 48%,#080d20)}
-.hero h1{font-size:36px;margin:0 0 10px}
-.hero h1 span{color:#55caff}
-.hero p{color:#b8c8e8}
-.search{width:100%;max-width:550px;padding:15px;border-radius:12px;border:1px solid #4264a0;background:#101d39;color:white;margin-top:15px;outline:none}
-main{max-width:1200px;margin:auto;padding:25px 6%}
-.section-title{font-size:23px;margin:25px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.card{background:linear-gradient(145deg,#17294b,#10182e);border:1px solid #2b4776;border-radius:17px;padding:23px;cursor:pointer;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#56caff;box-shadow:0 8px 30px #163b7555}
-.icon{font-size:32px}
-.card h3{color:#65caff;margin-bottom:9px}
-.card p{color:#b8c7df;line-height:1.5;font-size:14px}
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.quick button{padding:17px 8px;background:#152342;color:white;border:1px solid #314b79;border-radius:12px;cursor:pointer}
-.quick button:hover{border-color:#55caff}
-.pro{margin-top:30px;padding:25px;border-radius:17px;background:linear-gradient(110deg,#263d83,#4b287d)}
-.pro p{color:#e1e5ff}
-.pro button,.action{background:#62caff;color:#071426;border:0;padding:12px 20px;border-radius:9px;font-weight:bold;cursor:pointer}
-.updates{background:#111d37;padding:20px;border-radius:15px;border:1px solid #263c65}
-.updates p{color:#c5d3ed}
-footer{text-align:center;padding:30px;color:#8296b9;border-top:1px solid #253657;margin-top:35px}
-.page{display:none}
-.page.active{display:block}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:20px}
-.modal-box{width:100%;max-width:500px;background:#142343;border:1px solid #55caff;border-radius:17px;padding:25px}
-.modal-box p{color:#c6d4ec;line-height:1.6}
-.close{float:right;background:transparent;color:white;border:0;font-size:22px;cursor:pointer}
-.item{padding:15px;margin:10px 0;background:#1b2d50;border-radius:10px;color:#dce8ff}
-
-/* Startup advertisement */
-#adOverlay{position:fixed;inset:0;z-index:9999;background:rgba(3,8,25,.97);display:flex;align-items:center;justify-content:center;padding:20px}
-#adBox{background:linear-gradient(135deg,#172c55,#38266b);border:1px solid #55caff;border-radius:20px;padding:35px 25px;text-align:center;max-width:420px;width:100%;color:white}
-#adBox p{color:#e0e8ff}
-#adTimer{color:#55caff;font-weight:bold}
-@media(max-width:600px){header{padding:17px 5%;flex-direction:column;align-items:flex-start}.hero h1{font-size:29px}nav{gap:8px}}
-</style>
-</head>
-
-<body>
-
-<!-- ONE-TIME STARTUP AD -->
-<div id="adOverlay">
- <div id="adBox">
-  <h2>📢 Advertisement</h2>
-  <p>Your advertisement content goes here.</p>
-  <p id="adTimer">Closing in 5 seconds...</p>
- </div>
-</div>
-
-<header>
- <div class="logo">IDEA<span>TRIX</span></div>
- <nav>
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('history')">History</button>
-  <button onclick="showPage('saved')">Saved</button>
-  <button onclick="showPage('community')">Community</button>
-  <button onclick="showPage('settings')">Settings</button>
- </nav>
-</header>
-
-<section class="hero">
- <h1>Welcome to <span>IDEATRIX</span></h1>
- <p>Think. Create. Innovate. Turn your ideas into impact.</p>
- <input class="search" id="search" placeholder="Search IDEATRIX features..." oninput="searchCards()">
-</section>
-
-<main>
-<div id="home" class="page active">
- <h2 class="section-title">Your Innovation Dashboard</h2>
-
- <div class="grid" id="hubs">
-  <div class="card" onclick="openHub('Chat & Fun')">
-   <div class="icon">💬</div><h3>Chat & Fun</h3>
-   <p>AI Chat, stories, jokes, riddles, puzzles, quizzes and language practice.</p>
-  </div>
-  <div class="card" onclick="openHub('Study Hub')">
-   <div class="icon">🎓</div><h3>Study Hub</h3>
-   <p>AI tutor, homework helper, maths solver, notes, exam preparation, flashcards and coding.</p>
-  </div>
-  <div class="card" onclick="openHub('Office Hub')">
-   <div class="icon">💼</div><h3>Office Hub</h3>
-   <p>Document creator, PDF tools, presentation maker, resume maker, projects and task manager.</p>
-  </div>
-  <div class="card" onclick="openHub('Random AI')">
-   <div class="icon">🚀</div><h3>Random AI</h3>
-   <p>AI image, video and voice generators, logo designer, idea generator and innovation assistant.</p>
-  </div>
- </div>
-
- <h2 class="section-title">⚡ Quick Access</h2>
- <div class="quick">
-  <button onclick="openHub('AI Chat')">💬 AI Chat</button>
-  <button onclick="openHub('AI Images')">🎨 AI Images</button>
-  <button onclick="openHub('My Projects')">📁 My Projects</button>
-  <button onclick="openHub('AI Tutor')">📚 AI Tutor</button>
-  <button onclick="openHub('Voice Assistant')">🎙️ Voice AI</button>
-  <button onclick="openHub('Idea Generator')">💡 Ideas</button>
- </div>
-
- <div class="pro">
-  <h2>✨ IDEATRIX Pro</h2>
-  <p>Discover advanced creative tools and future possibilities.</p>
-  <button onclick="openHub('IDEATRIX Pro')">Explore Pro</button>
- </div>
-
- <h2 class="section-title">🔔 Latest Updates</h2>
- <div class="updates">
-  <p>🚀 Welcome to the new IDEATRIX dashboard.</p>
-  <p>💡 Explore the four innovation hubs.</p>
-  <p>🎓 Learn, create and develop new ideas.</p>
- </div>
-</div>
-
-<div id="history" class="page">
- <h2 class="section-title">🕘 Your History</h2>
- <div class="item">Your recent activity will appear here when activity storage is connected.</div>
-</div>
-
-<div id="saved" class="page">
- <h2 class="section-title">⭐ Saved Items</h2>
- <div class="item">Your saved projects, pictures and documents will appear here.</div>
-</div>
-
-<div id="community" class="page">
- <h2 class="section-title">🌍 IDEATRIX Community</h2>
- <div class="item">Share ideas, discover projects and connect with creators.</div>
- <div class="item">Community features need a connected backend.</div>
-</div>
-
-<div id="settings" class="page">
- <h2 class="section-title">⚙️ Settings</h2>
- <div class="item">👤 Personal Profile</div>
- <div class="item">🌐 English, Telugu, Hindi, Tamil, Kannada, Malayalam and more.</div>
- <div class="item">🎙️ Voice input and spoken AI replies</div>
- <div class="item">🔒 Privacy and Security</div>
- <div class="item">♿ Accessibility</div>
- <div class="item">🔔 Notifications</div>
- <div class="item">🎨 Personalization</div>
- <div class="item">🤝 Collaboration and Academy</div>
- <div class="item">📊 Analytics and Marketplace</div>
-</div>
-</main>
-
-<div class="modal" id="modal">
- <div class="modal-box">
-  <button class="close" onclick="closeModal()">×</button>
-  <h2 id="modalTitle">IDEATRIX</h2>
-  <p id="modalText"></p>
-  <button class="action" onclick="closeModal()">Continue</button>
- </div>
-</div>
-
-<footer>
- IDEATRIX © 2026 | Ideas Into Impact
- <p>Think. Create. Innovate.</p>
-</footer>
-
-<script>
-// Show the startup ad once per browser visit.
-// It closes automatically after 5 seconds.
-(function(){
- const ad=document.getElementById('adOverlay');
- const timer=document.getElementById('adTimer');
- let seconds=5;
- const countdown=setInterval(function(){
-  seconds--;
-  timer.textContent="Closing in "+seconds+" seconds...";
-  if(seconds<=0){
-   clearInterval(countdown);
-   ad.remove();
-  }
- },1000);
-})();
-
-function showPage(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(page).classList.add('active');
- window.scrollTo(0,0);
-}
-function openHub(name){
- document.getElementById('modalTitle').innerText=name;
- document.getElementById('modalText').innerText=
- name+' is part of IDEATRIX. Its actual AI tools and services will be connected in a future development stage.';
- document.getElementById('modal').style.display='flex';
-}
-function closeModal(){
- document.getElementById('modal').style.display='none';
-}
-function searchCards(){
- let q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('#hubs .card').forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
- });
-}
 if('serviceWorker' in navigator){
  navigator.serviceWorker.register('/IDEATRIX/sw.js').catch(()=>{});
 }
